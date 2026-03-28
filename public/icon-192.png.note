@@ -1,0 +1,2 @@
+TODO: Generate proper 192x192 and 512x512 PNG icons
+For now the app works without them - the manifest just won't have icons on some platforms
