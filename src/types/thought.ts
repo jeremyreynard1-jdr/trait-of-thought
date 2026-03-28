@@ -9,11 +9,29 @@ export type ThoughtCategory =
   | "reference"
   | "uncategorized";
 
+export type TaskSize = "quick" | "medium" | "big";
+
+export type SuggestionType = "research" | "calendar" | "chat" | "action";
+
+export interface Suggestion {
+  id: string;
+  type: SuggestionType;
+  text: string;
+  emoji: string;
+  executed: boolean;
+  result?: string;
+}
+
 export interface ThoughtAction {
   id: string;
   text: string;
   completed: boolean;
   dueDate?: string;
+}
+
+export interface ChatMessage {
+  role: "assistant" | "user";
+  content: string;
 }
 
 export interface Thought {
@@ -22,8 +40,10 @@ export interface Thought {
   cleanedText: string;
   source: ThoughtSource;
   category: ThoughtCategory;
-  tags: string[];
+  taskSize: TaskSize;
   actions: ThoughtAction[];
+  suggestions: Suggestion[];
+  chatMessages: ChatMessage[];
   audioUrl?: string;
   audioDuration?: number;
   createdAt: string;

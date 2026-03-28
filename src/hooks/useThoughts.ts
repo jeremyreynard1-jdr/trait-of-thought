@@ -75,7 +75,23 @@ export function useThoughts() {
     []
   );
 
-  return { thoughts, loading, addThought, deleteThought, toggleAction, refresh };
+  const updateThought = useCallback(async (updated: Thought) => {
+    updated.updatedAt = new Date().toISOString();
+    await saveThought(updated);
+    setThoughts((prev) =>
+      prev.map((t) => (t.id === updated.id ? updated : t))
+    );
+  }, []);
+
+  return {
+    thoughts,
+    loading,
+    addThought,
+    deleteThought,
+    toggleAction,
+    updateThought,
+    refresh,
+  };
 }
 
 async function processWithAI(thought: Thought): Promise<Thought | null> {
@@ -93,13 +109,13 @@ async function processWithAI(thought: Thought): Promise<Thought | null> {
       ...thought,
       cleanedText: data.cleanedText || thought.rawText,
       category: data.category || "uncategorized",
-      tags: data.tags || [],
+      taskSize: data.taskSize || "quick",
       actions: data.actions || [],
+      suggestions: data.suggestions || [],
       processedByAI: true,
       updatedAt: new Date().toISOString(),
     };
   } catch {
-    // Offline or API error — will process later
     return null;
   }
 }

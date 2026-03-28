@@ -8,6 +8,7 @@ interface DayStreamProps {
   thoughts: Thought[];
   onToggleAction: (thoughtId: string, actionId: string, completed: boolean) => void;
   onDelete: (id: string) => void;
+  onUpdate: (thought: Thought) => void;
   newestId?: string;
 }
 
@@ -15,6 +16,7 @@ export function DayStream({
   thoughts,
   onToggleAction,
   onDelete,
+  onUpdate,
   newestId,
 }: DayStreamProps) {
   const groups = groupByDay(thoughts);
@@ -48,6 +50,7 @@ export function DayStream({
                 thought={thought}
                 onToggleAction={onToggleAction}
                 onDelete={onDelete}
+                onUpdate={onUpdate}
                 isNew={thought.id === newestId}
               />
             ))}

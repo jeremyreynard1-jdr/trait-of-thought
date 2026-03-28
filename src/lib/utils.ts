@@ -1,4 +1,4 @@
-import { Thought, ThoughtCategory, DayGroup } from "@/types/thought";
+import { Thought, ThoughtCategory, TaskSize, DayGroup } from "@/types/thought";
 
 export function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
@@ -17,8 +17,10 @@ export function createThought(
     cleanedText: rawText,
     source,
     category: "uncategorized",
-    tags: [],
+    taskSize: "quick",
     actions: [],
+    suggestions: [],
+    chatMessages: [],
     audioUrl,
     audioDuration,
     createdAt: now,
@@ -32,7 +34,7 @@ export function groupByDay(thoughts: Thought[]): DayGroup[] {
   const groups = new Map<string, Thought[]>();
 
   for (const thought of thoughts) {
-    const date = new Date(thought.createdAt).toLocaleDateString("en-CA"); // YYYY-MM-DD
+    const date = new Date(thought.createdAt).toLocaleDateString("en-CA");
     if (!groups.has(date)) groups.set(date, []);
     groups.get(date)!.push(thought);
   }
@@ -94,4 +96,16 @@ export const CATEGORY_EMOJI: Record<ThoughtCategory, string> = {
   meeting: "📅",
   reference: "📌",
   uncategorized: "✨",
+};
+
+export const TASK_SIZE_LABELS: Record<TaskSize, string> = {
+  quick: "Quick task",
+  medium: "Medium task",
+  big: "Big project",
+};
+
+export const TASK_SIZE_COLORS: Record<TaskSize, string> = {
+  quick: "text-sage-600",
+  medium: "text-warm-600",
+  big: "text-ember-500",
 };
